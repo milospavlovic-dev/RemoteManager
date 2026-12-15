@@ -1,0 +1,22 @@
+# Secrets and private data — never commit
+VPN/
+OLD/
+*.p12
+*.key
+*.crt
+*.pem
+*.ovpn
+rdp_connections.txt
+ssh_connections.txt
+profiles.json
+
+# Build output
+/remotemanager
+/bin/
+/build/
+/Installation/*.tmp
+# unpacked copies (e.g. "Extract here" in the file manager)
+/Installation/*/
+
+# Release packages are published as GitHub Release assets
+/Installation/

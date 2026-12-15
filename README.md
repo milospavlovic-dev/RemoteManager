@@ -1,0 +1,123 @@
+# RemoteManager
+
+A small Linux desktop launcher for remote connections: RDP to Windows
+machines, SSH to Linux servers and OpenVPN, from one list of saved
+profiles. It is a GTK 4 front end for the tools that already do the work
+well: FreeRDP 3, OpenSSH and OpenVPN.
+
+![The main window](docs/screenshots/main.png)
+
+## Features
+
+**RDP (FreeRDP 3)**
+- Saved profiles: server, port, user, domain. The password is asked each
+  time and never saved. It reaches FreeRDP through standard input, so it
+  never shows in the process list.
+- Window or fullscreen on the monitor the app is on.
+- A shared folder in every session (your home folder by default, or one
+  set per profile), clipboard and sound.
+- A "Connecting…" window with Cancel until the remote screen is up. The
+  list shows "● Connected" for each running session.
+- Clear messages at the end: wrong password (Try Again), could not connect
+  (Retry with the reason, e.g. "the server refused the connection"),
+  session lost or ended (Reconnect).
+
+**SSH**
+- Opens in your own terminal emulator (the system's choice).
+- Optional private key per profile, checked before connecting: it must
+  exist, must not be the `.pub` half, and if other users can read it the
+  app offers to fix the permissions (ssh refuses such keys).
+
+**VPN (OpenVPN)**
+- Connects without a terminal: the system asks for your password (pkexec)
+  to run OpenVPN as root, then the app asks for the VPN username and
+  password. The username is remembered per config, the password never.
+- Status in the window: connecting, connected, reconnecting. A wrong
+  password asks again; Disconnect is one button.
+- Closing the app leaves the VPN up; the next start picks it up again.
+
+![The connection form](docs/screenshots/connect.png)
+
+## Requirements
+
+- x86_64 Linux with GTK 4.18 or newer (Debian 13, Ubuntu 25.04 or newer).
+- FreeRDP 3 (`xfreerdp3`), OpenSSH client, OpenVPN, pkexec and a terminal
+  emulator.
+
+`install.sh` checks all of them and offers the command that installs what
+is missing (apt; dnf and pacman package names are untested). Details in
+[DEPENDENCIES.md](packaging/DEPENDENCIES.md).
+
+## Install
+
+Download `RemoteManager-Installation-<version>.tar.gz` from
+[Releases](../../releases), then:
+
+```
+tar xzf RemoteManager-Installation-*.tar.gz
+cd Installation
+./install.sh
+```
+
+It installs for your user only (`~/.local`), with a menu entry. To bring
+existing VPN configs along (`.ovpn` plus their key files):
+`./install.sh --vpn-from ~/path/to/VPN`. More in the
+[installation README](packaging/README.md).
+
+## Build from source
+
+Needs Go 1.24 or newer, `libgtk-4-dev` and `libgirepository1.0-dev`.
+
+```
+git clone https://github.com/milospavlovic-dev/RemoteManager.git
+cd RemoteManager
+make check                          # vet + test + build
+make installation VERSION=1.1.2     # Installation/RemoteManager-Installation-1.1.2.tar.gz
+```
+
+The first build takes 10-15 minutes (the GTK bindings); later builds come
+from the cache.
+
+## Where your data lives
+
+- `~/.config/remotemanager/profiles.json`: saved connections, mode 0600.
+  No passwords.
+- `~/.config/remotemanager/vpn/`: VPN configs.
+- `~/.cache/remotemanager/`: the last log of each RDP profile (password
+  masked) and of the last VPN connection.
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
+
+## How it was built
+
+RemoteManager started as a bash script with a YAD interface that I wrote
+for my own daily work: one list of RDP and SSH connections and the
+VPN, without typing FreeRDP options by hand.
+
+In November 2026 I rebuilt it in Go with GTK 4, working with
+**Claude Code** (Anthropic) as the developer. I decided what it should do
+and how it should behave, reviewed each change, and tested every release
+on my own machines against real Windows and Linux servers and VPNs.
+Claude Code wrote most of the Go code.
+
+## Contributing
+
+Bug reports and ideas are welcome as issues. Code contributions are not
+accepted for now, so the project keeps a single copyright holder and can
+be offered under a commercial license as well (see below).
+
+## License
+
+Copyright (C) 2026 Milos Pavlovic
+
+RemoteManager is free software, licensed under the
+[GNU Affero General Public License v3.0 only](LICENSE) (AGPL-3.0-only).
+You may use, study, change and share it. If you distribute a changed
+version, or let others use it over a network, you must make your source
+code available under the same license.
+
+**Commercial license.** To build RemoteManager into a product without the
+AGPL's obligations, a separate commercial license is available. Contact
+me through my GitHub profile.

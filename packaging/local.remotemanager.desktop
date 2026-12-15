@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Remote Manager
+Comment=Connect to RDP, SSH and OpenVPN
+Exec=@BIN@
+Icon=local.remotemanager
+Terminal=false
+Categories=Network;RemoteAccess;
+Keywords=rdp;ssh;vpn;remote;
+StartupNotify=true
