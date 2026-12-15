@@ -78,6 +78,11 @@ make installation VERSION=1.1.2     # Installation/RemoteManager-Installation-1.
 The first build takes 10-15 minutes (the GTK bindings); later builds come
 from the cache.
 
+## Documentation
+
+The [user manual](docs/manual/README.md) covers installing and upgrading,
+profiles, RDP, SSH, the VPN and troubleshooting.
+
 ## Where your data lives
 
 - `~/.config/remotemanager/profiles.json`: saved connections, mode 0600.
