@@ -3,8 +3,6 @@ package launch
 import (
 	"net"
 	"os"
-	"os/exec"
-	"path/filepath"
 	"sort"
 	"strings"
 )
@@ -25,17 +23,13 @@ func VPNConfigs(dir string) ([]string, error) {
 	return out, nil
 }
 
-// OpenVPNBinary returns the absolute path of openvpn ("" if missing). It is
-// usually in /usr/sbin, which is not on a normal user's PATH; pkexec needs
-// the full path anyway.
+// OpenVPNBinary returns the absolute path of openvpn ("" if missing). It
+// runs as root, so only system locations are used, never PATH: a directory
+// the user controls (e.g. ~/bin) must not decide what root executes.
 func OpenVPNBinary() string {
-	if p, err := exec.LookPath("openvpn"); err == nil {
-		if abs, err := filepath.Abs(p); err == nil {
-			return abs
-		}
-	}
-	for _, p := range []string{"/usr/sbin/openvpn", "/sbin/openvpn"} {
-		if fileExists(p) {
+	for _, p := range []string{"/usr/sbin/openvpn", "/usr/bin/openvpn", "/sbin/openvpn",
+		"/usr/local/sbin/openvpn", "/usr/local/bin/openvpn"} {
+		if st, err := os.Stat(p); err == nil && st.Mode().IsRegular() && st.Mode()&0o111 != 0 {
 			return p
 		}
 	}
@@ -52,14 +46,16 @@ func isTunnelName(name string) bool {
 	return false
 }
 
-// VPNActive reports whether any tun/tap/ppp interface exists.
+// VPNActive reports whether any tun/tap/ppp interface is up and running. A
+// persistent tun device can stay up after its OpenVPN exits, but it has no
+// carrier (not RUNNING) then.
 func VPNActive() bool {
 	ifs, err := net.Interfaces()
 	if err != nil {
 		return false
 	}
 	for _, i := range ifs {
-		if isTunnelName(i.Name) {
+		if isTunnelName(i.Name) && i.Flags&net.FlagUp != 0 && i.Flags&net.FlagRunning != 0 {
 			return true
 		}
 	}

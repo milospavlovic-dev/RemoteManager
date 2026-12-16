@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"remotemanager/internal/profile"
+	"strings"
 	"testing"
 )
 
@@ -49,11 +50,12 @@ func TestStateText(t *testing.T) {
 
 func TestRDPLogPathIsPerProfileAndSafe(t *testing.T) {
 	cases := map[string]string{
-		"Win Server":   "/c/last-rdp-Win_Server.log",
-		"../../etc/x":  "/c/last-rdp-.._.._etc_x.log",
-		"Bad & <Name>": "/c/last-rdp-Bad____Name_.log",
-		"ćao":          "/c/last-rdp-_ao.log",
-		"čć":           "/c/last-rdp-id1.log",
+		"Win Server":             "/c/last-rdp-Win_Server-id1.log",
+		"../../etc/x":            "/c/last-rdp-.._.._etc_x-id1.log",
+		"Bad & <Name>":           "/c/last-rdp-Bad____Name_-id1.log",
+		"ćao":                    "/c/last-rdp-_ao-id1.log",
+		"čć":                     "/c/last-rdp-id1.log",
+		strings.Repeat("x", 300): "/c/last-rdp-" + strings.Repeat("x", 60) + "-id1.log",
 	}
 	for name, want := range cases {
 		if got := rdpLogPath("/c", profile.Profile{ID: "id1", Name: name}); got != want {

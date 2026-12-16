@@ -99,6 +99,7 @@ func Start(name string, o Options, h Handler) (*Session, error) {
 		return nil, err
 	}
 	defer log.Close()
+	_ = log.Chmod(0o600) // OpenFile keeps the mode of an existing file
 	args := append(append([]string{}, o.Elevate[1:]...), Args(o)...)
 	cmd := exec.Command(o.Elevate[0], args...)
 	// Output goes straight to the file, not through a pipe: OpenVPN keeps

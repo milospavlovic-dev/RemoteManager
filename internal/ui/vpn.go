@@ -128,9 +128,20 @@ func (a *App) startVPN(config string) {
 			return
 		}
 	}
+	// The management socket is limited to this user; without a username any
+	// local user could answer the VPN's password prompt, so don't start.
 	me := ""
 	if u, err := user.Current(); err == nil {
 		me = u.Username
+	}
+	for _, env := range []string{"USER", "LOGNAME"} { // account lookup can fail on some LDAP/sssd setups
+		if me == "" {
+			me = os.Getenv(env)
+		}
+	}
+	if me == "" {
+		a.showError("VPN Error", "Cannot tell which user is running the program, so the VPN control socket could not be limited to you. The VPN was not started.")
+		return
 	}
 	v := &vpnUI{config: config}
 	s, err := vpn.Start(v.name(), vpn.Options{

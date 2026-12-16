@@ -48,7 +48,7 @@ you get one of these windows too; click **Close**.
 ## The session log
 
 The end of each profile's last session is saved in
-`~/.cache/remotemanager/last-rdp-<label>.log`, with the password masked.
+`~/.cache/remotemanager/last-rdp-<label>-<id>.log`, with the password masked.
 It helps when a connection fails for a reason the message doesn't
 explain.
 

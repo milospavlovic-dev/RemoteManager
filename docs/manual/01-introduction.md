@@ -23,7 +23,7 @@ asks in its own small window.
 From top to bottom:
 
 - **The status line**: `Network Status: VPN is CONNECTED (name)`, or
-  `DISCONNECTED`, and how many RDP sessions are connecting or connected.
+  `INACTIVE`, and how many RDP sessions are connecting or connected.
   The program's version is on the right.
 - **The search field**: type anywhere in the window to filter the list.
   The search matches the protocol, the name and the server.

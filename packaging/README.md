@@ -50,7 +50,7 @@ Again), could not connect (Retry), or the session was lost / ended
 (Reconnect). A folder is shared into every RDP session as "share": by
 default your home folder, or the one set in the profile's "Shared folder"
 field. The log of the last session is kept in
-`~/.cache/remotemanager/last-rdp-<label>.log` (password masked) for troubleshooting.
+`~/.cache/remotemanager/last-rdp-<label>-<id>.log` (password masked) for troubleshooting.
 
 ## VPN
 
@@ -73,7 +73,7 @@ OpenVPN output of the last connection is in `~/.cache/remotemanager/last-vpn.log
 - `~/.config/remotemanager/vpn/` — VPN configs.
 - `~/.config/remotemanager/vpn-users.json` — last VPN username per config (no passwords).
 - Your home folder is shared into RDP sessions by default (per profile: "Shared folder").
-- `~/.cache/remotemanager/last-rdp-<label>.log` — log of each profile's last RDP session (mode 0600, password masked).
+- `~/.cache/remotemanager/last-rdp-<label>-<id>.log` — log of each profile's last RDP session (mode 0600, password masked).
 - `~/.cache/remotemanager/last-vpn.log` — OpenVPN output of the last VPN connection (mode 0600).
 
 ## Requirements

@@ -2,7 +2,7 @@
 
 Start with the logs:
 
-- RDP: `~/.cache/remotemanager/last-rdp-<label>.log` (the last session of
+- RDP: `~/.cache/remotemanager/last-rdp-<label>-<id>.log` (the last session of
   that profile);
 - VPN: `~/.cache/remotemanager/last-vpn.log`;
 - the program itself: start `remotemanager` in a terminal and repeat what

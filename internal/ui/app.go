@@ -252,6 +252,10 @@ func (a *App) reload(selectID string) {
 	a.refreshBadges()
 	for i, id := range a.rowIDs {
 		if id == selectID {
+			if !a.visible(i) { // e.g. a new profile that the search text hides
+				a.search.SetText("")
+				a.list.InvalidateFilter()
+			}
 			a.list.SelectRow(a.list.RowAtIndex(i))
 			return
 		}

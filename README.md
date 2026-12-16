@@ -50,11 +50,21 @@ is missing (apt; dnf and pacman package names are untested). Details in
 
 ## Install
 
-Download `RemoteManager-Installation-<version>.tar.gz` from
-[Releases](../../releases), then:
+Every [release](https://github.com/milospavlovic-dev/RemoteManager/releases/latest)
+has a ready-made installer package, in three formats with the same
+contents. Download one:
+
+| File | How to use it |
+|---|---|
+| `RemoteManager-Installation-<version>.tar.gz` | unpack with `tar xzf` (any Linux) |
+| `RemoteManager-Installation-<version>.zip` | unpack with `unzip` or the file manager |
+| `RemoteManager-Installation-<version>.7z` | unpack with `7z x` |
+| `SHA256SUMS` | check the download: `sha256sum -c SHA256SUMS --ignore-missing` |
+
+Each package holds the `Installation/` folder with the program and
+`install.sh`. Then:
 
 ```
-tar xzf RemoteManager-Installation-*.tar.gz
 cd Installation
 ./install.sh
 ```
@@ -72,7 +82,7 @@ Needs Go 1.24 or newer, `libgtk-4-dev` and `libgirepository1.0-dev`.
 git clone https://github.com/milospavlovic-dev/RemoteManager.git
 cd RemoteManager
 make check                          # vet + test + build
-make installation VERSION=1.1.2     # Installation/RemoteManager-Installation-1.1.2.tar.gz
+make installation VERSION=1.1.3     # Installation/RemoteManager-Installation-1.1.3.tar.gz
 ```
 
 The first build takes 10-15 minutes (the GTK bindings); later builds come
@@ -97,15 +107,22 @@ See [SECURITY.md](SECURITY.md).
 
 ## How it was built
 
-RemoteManager started as a bash script with a YAD interface that I wrote
-for my own daily work: one list of RDP and SSH connections and the
-VPN, without typing FreeRDP options by hand.
+RemoteManager started as a small bash tool with a YAD interface that I
+made for my own use: one list of RDP and SSH connections plus the VPN,
+without typing FreeRDP options by hand. That is where the idea comes
+from. The bash version was my own hands-on work, with AI help on parts
+of it.
 
 In November 2026 I rebuilt it in Go with GTK 4, working with
-**Claude Code** (Anthropic) as the developer. I decided what it should do
-and how it should behave, reviewed each change, and tested every release
-on my own machines against real Windows and Linux servers and VPNs.
-Claude Code wrote most of the Go code.
+**Claude Code** (Anthropic) as the developer. I decided what to build and
+how it should behave, reviewed each change and accepted or sent back each
+one, and tested every release on my own machines: RDP in a window and
+full screen, SSH with keys, and OpenVPN. Claude Code wrote most of the
+Go code.
+
+Releases also went through code review: Claude Code's review and
+**Qwen4**, running locally with llama.cpp, as a second reviewer. Each
+finding was checked against the code before anything was changed.
 
 ## Contributing
 

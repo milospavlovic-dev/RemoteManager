@@ -210,8 +210,16 @@ func rdpLogPath(dir string, p profile.Profile) string {
 		}
 		return '_'
 	}, p.Name)
-	if strings.Trim(name, "._") == "" {
-		name = p.ID
+	if len(name) > 60 { // file names are limited to 255 bytes
+		name = name[:60]
 	}
-	return filepath.Join(dir, "last-rdp-"+name+".log")
+	id := p.ID
+	if len(id) > 8 {
+		id = id[:8]
+	}
+	if strings.Trim(name, "._") == "" {
+		return filepath.Join(dir, "last-rdp-"+id+".log")
+	}
+	// The ID keeps "A B" and "A_B" apart.
+	return filepath.Join(dir, "last-rdp-"+name+"-"+id+".log")
 }

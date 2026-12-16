@@ -80,7 +80,7 @@ by hand if you no longer need it.
 | Profiles (no passwords) | `~/.config/remotemanager/profiles.json` |
 | VPN configs | `~/.config/remotemanager/vpn/` |
 | Last VPN username per config | `~/.config/remotemanager/vpn-users.json` |
-| Last log of each RDP profile (password masked) | `~/.cache/remotemanager/last-rdp-<label>.log` |
+| Last log of each RDP profile (password masked) | `~/.cache/remotemanager/last-rdp-<label>-<id>.log` |
 | Output of the last VPN connection | `~/.cache/remotemanager/last-vpn.log` |
 
 All of these are readable by your user only.
