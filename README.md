@@ -3,7 +3,9 @@
 A small Linux desktop launcher for remote connections: RDP to Windows
 machines, SSH to Linux servers and OpenVPN, from one list of saved
 profiles. It is a GTK 4 front end for the tools that already do the work
-well: FreeRDP 3, OpenSSH and OpenVPN.
+well: FreeRDP 3, OpenSSH and OpenVPN. RemoteManager does not implement
+RDP, SSH or VPN itself; all connections are made by these programs,
+installed from your distribution.
 
 ![The main window](docs/screenshots/main.png)
 
