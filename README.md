@@ -9,7 +9,9 @@ well: FreeRDP 3, OpenSSH and OpenVPN. RemoteManager does not implement
 RDP, SSH or VPN itself; all connections are made by these programs,
 installed from your distribution.
 
-![The main window](docs/screenshots/main.png)
+| Dark theme | Light theme |
+|---|---|
+| ![The main window, dark](docs/screenshots/main-dark.png) | ![The main window, light](docs/screenshots/main.png) |
 
 ## Features
 
@@ -40,7 +42,7 @@ installed from your distribution.
   password asks again; Disconnect is one button.
 - Closing the app leaves the VPN up; the next start picks it up again.
 
-![The connection form](docs/screenshots/connect.png)
+![The connection form](docs/screenshots/connect-dark.png)
 
 ## Requirements
 
