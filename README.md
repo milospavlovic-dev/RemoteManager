@@ -1,3 +1,5 @@
+<img src="packaging/local.remotemanager.svg" width="96" alt="">
+
 # RemoteManager
 
 A small Linux desktop launcher for remote connections: RDP to Windows
